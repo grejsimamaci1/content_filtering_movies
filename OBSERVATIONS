@@ -1,0 +1,10 @@
+# Updated Observations on Content-Based Filtering Implementation
+
+1. Movie genres are now weighted by the user's actual ratings, not just counts, for more accurate user profiles.
+2. The movie release year is extracted from the title and used as an additional feature in both recommendations and user profiles (average preferred year).
+3. Recommendations are generated for movies a user hasn't seen, using both genre preferences and year proximity.
+4. RMSE (Root Mean Squared Error) is calculated to evaluate the accuracy of the recommendation model for each user.
+5. A k-NN regression model using one-hot encoded genres and release year as features is implemented, resulting in a much lower RMSE (e.g., 0.64 for User 1) compared to the simple genre-based method (e.g., 2.36 for User 1).
+6. A bar chart visualizes the user's genre preferences, now based on weighted sums of ratings per genre.
+7. Limitations: Still only content-based (no collaborative filtering), and tags or other metadata are not yet used. The year feature may not be meaningful for all users if their ratings are spread across many years.
+8. Further improvements could include using tags, more advanced models, or hybrid approaches.
